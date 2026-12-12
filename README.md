@@ -33,6 +33,26 @@ It writes a short reason and lists the record IDs it relied on. Python standard 
 
 ---
 
+## Table of contents
+- [The problem](#the-problem)
+- [What Namesake does](#what-namesake-does)
+- [The site](#the-site)
+- [Results (measured, honest)](#results-measured-honest)
+- [Quickstart](#quickstart)
+- [For judges](#for-judges)
+- [Verify it yourself](#verify-it-yourself)
+- [Policy to code](#policy-to-code)
+- [What the organisers gave vs what we built](#what-the-organisers-gave-vs-what-we-built)
+- [Repo map](#repo-map)
+- [Tech stack](#tech-stack)
+- [Honest limits](#honest-limits)
+- [Data and safety](#data-and-safety)
+- [Roadmap](#roadmap)
+- [Team](#team)
+- [Licence](#licence)
+
+---
+
 ## The problem
 
 A bank screens every customer's name against sanctions, PEP, enforcement and adverse-media lists. The matching is loose on purpose, so most hits are a **different person who shares a name**. An analyst has to clear each one by hand, and that's slow.
@@ -196,6 +216,16 @@ The rules come from the bank's identity SOP (`POLICY.md`, supplied with the even
 | `docs/images/` | screenshots of the live site, used in this README |
 | `data/` | git-ignored; put the event data here locally |
 
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Engine | Python 3, standard library only. No model, no network, no API key. Deterministic by design. |
+| Checks and tooling | `unittest` (154 tests), plus scripts for repro, scoring, leak check and the synthetic Fire Drill generator |
+| Site | Vite 6, React 18, TypeScript, React Router (HashRouter), Tailwind CSS 3 |
+| Site visuals | React Flow (`@xyflow/react`) for the knowledge graph, Recharts for result charts, Framer Motion for animation |
+| Hosting | Vercel, static build with a strict Content-Security-Policy (`web/vercel.json`) |
+
 ## Honest limits
 
 - The unseen-set score is unknown.
@@ -211,9 +241,19 @@ The rules come from the bank's identity SOP (`POLICY.md`, supplied with the even
 - The public site and the screenshots in `docs/images/` show synthetic Fire Drill cases only.
 - `tools/leakcheck.py` checks this before every push.
 
+## Roadmap
+
+- [x] Rules-based engine with seven checks and a safety-first decision order
+- [x] Customer resolution across five systems with no shared key
+- [x] Deterministic output, repro tooling and a leak check
+- [x] Public site on synthetic Fire Drill cases
+- [ ] Demo video
+- [ ] Score on the organisers' unseen set (only they can measure this)
+- [ ] Wider recognition of how notes word a customer's countries, the main risk of a wrong clearance (see [Honest limits](#honest-limits))
+
 ## Team
 
-Iyad Zuberi ([@IyadZuberi](https://github.com/IyadZuberi)).
+Built by [@IyadZuberi](https://github.com/IyadZuberi).
 
 ## Licence
 
